@@ -1,0 +1,64 @@
+<div class="eqLogic eqLogic-widget allowResize allowReorderCmd #custom_layout# #eqLogic_class# #class#" data-eqType="#eqType#" data-eqLogic_id="#id#" data-eqLogic_uid="#uid#" data-version="#version#" data-translate-category="#translate_category#" data-category="#category#" data-tags="#tags#" style="width: #width#;height: #height#;#style#">
+  <center class="widget-name">
+    <span class="warning" title="#alert_name#">
+      <i class='#alert_icon#'></i>
+    </span>
+    <span class="cmd refresh pull-right cursor" data-cmd_id="#refresh_issues_id#" title="Rafraîchir les données GitHub">
+      <i class="fas fa-sync"></i>
+    </span>
+    <span class="reportModeVisible">#name_display# <span class="object_name">#object_name#</span></span>
+    <a href="#repo_url#" target="_blank" class="reportModeHidden" title="Ouvrir sur GitHub">
+      <i class="fab fa-github"></i> #name_display# <span class="object_name">#object_name#</span>
+    </a>
+  </center>
+
+  <div class="jeegit-widget-content" style="padding: 8px 12px; display: flex; flex-direction: column; justify-content: space-between; height: calc(100% - 28px);">
+    
+    <!-- Ligne 1 : Branche et Statut Git Pull -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.9em;">
+      <span class="label label-default" title="Branche configurée">
+        <i class="fas fa-code-branch"></i> #branch#
+      </span>
+      <span style="opacity: 0.85;" title="Statut de la dernière synchronisation locale">
+        <i class="fas fa-download"></i> #status#
+      </span>
+    </div>
+
+    <!-- Ligne 2 : Compteurs (Tickets, PR, Dependabot) -->
+    <div style="display: flex; justify-content: space-around; text-align: center; background: rgba(128,128,128,0.1); border-radius: 6px; padding: 6px 4px; margin-bottom: 8px;">
+      <div title="Tickets ouverts">
+        <div style="font-size: 1.3em; font-weight: bold; color: #2ea44f;">#open_issues#</div>
+        <div style="font-size: 0.75em; opacity: 0.8;"><i class="fas fa-exclamation-circle"></i> Tickets</div>
+      </div>
+      <div style="border-left: 1px solid rgba(128,128,128,0.2);"></div>
+      <div title="Pull Requests ouvertes">
+        <div style="font-size: 1.3em; font-weight: bold; color: #8957e5;">#open_prs#</div>
+        <div style="font-size: 0.75em; opacity: 0.8;"><i class="fas fa-code-branch"></i> PR</div>
+      </div>
+      <div style="border-left: 1px solid rgba(128,128,128,0.2);"></div>
+      <div title="Alertes de sécurité Dependabot">
+        <div style="font-size: 1.3em; font-weight: bold; color: #d73a49;">#dependabot_alerts#</div>
+        <div style="font-size: 0.75em; opacity: 0.8;"><i class="fas fa-shield-alt"></i> Sécurité</div>
+      </div>
+    </div>
+
+    <!-- Ligne 3 : Dernier ticket & Dernière PR -->
+    <div style="font-size: 0.8em; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 8px;">
+      <div title="#last_issue#"><i class="fas fa-tag" style="opacity: 0.7;"></i> <strong>Ticket :</strong> #last_issue#</div>
+      <div title="#last_pr#"><i class="fas fa-random" style="opacity: 0.7;"></i> <strong>PR :</strong> #last_pr#</div>
+    </div>
+
+    <!-- Ligne 4 : Bouton d'action Git Pull -->
+    <div style="text-align: center;">
+      <a class="btn btn-xs btn-primary cmd action" data-cmd_id="#pull_id#" style="width: 100%;">
+        <i class="fas fa-cloud-download-alt"></i> Exécuter Git Pull
+      </a>
+    </div>
+  </div>
+
+  <script>
+    $('.eqLogic[data-eqLogic_uid=#uid#] .cmd').on('click', function () {
+      jeedom.cmd.execute({ id: $(this).data('cmd_id') });
+    });
+  </script>
+</div>

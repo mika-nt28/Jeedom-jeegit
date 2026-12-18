@@ -1,0 +1,16 @@
+{
+  "id": "jeegit",
+  "name": "JeeGit",
+  "description": "Surveillance de dépôts GitHub, gestion de tickets/PR et synchronisation Git",
+  "licence": "MIT",
+  "author": "HALBOUT Michael",
+  "require": "4.3",
+  "version": "1.1.0",
+  "category": "programming",
+  "display": "panel",
+  "hasDependency": false,
+  "hasOwnDaemon": false,
+  "maxDependancyInstallTime": 0,
+  "documentation": "https://github.com",
+  "issue": "https://github.com"
+}
